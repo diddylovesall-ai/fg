@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Simple Global Chat (Reliable)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Simple Global Chat</h1>
+      <p class="muted">A minimal, reliable global two-chatbox site. No Firebase SDK. Uses Realtime Database REST API with short polling.</p>
+    </header>
+
+    <section class="status card">
+      <div class="row">
+        <div class="small muted">Status: <span id="connectionStatus">Connecting…</span></div>
+        <div style="margin-left:auto" class="small muted">Last A: <span id="lastA">—</span> · Last B: <span id="lastB">—</span></div>
+      </div>
+    </section>
+
+    <section class="grid chat-area">
+      <div class="card chat-card">
+        <div class="meta"><strong>Chatbox A</strong><div class="small muted">path: <code>/chatboxA</code></div></div>
+        <textarea id="boxA" placeholder="Type messages here — they sync"></textarea>
+        <div class="row" style="margin-top:8px"><button id="clearA" class="btn">Clear A</button></div>
+      </div>
+
+      <div class="card chat-card">
+        <div class="meta"><strong>Chatbox B</strong><div class="small muted">path: <code>/chatboxB</code></div></div>
+        <textarea id="boxB" placeholder="Type messages here — they sync"></textarea>
+        <div class="row" style="margin-top:8px"><button id="clearB" class="btn">Clear B</button></div>
+      </div>
+    </section>
+
+    <footer class="muted small">
+      Instructions: Set your Firebase Realtime Database rules to public for testing (see README). This version uses the REST API and polls every 700ms for updates — reliable across browsers.
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
